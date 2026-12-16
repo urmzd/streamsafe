@@ -435,7 +435,7 @@ mod tests {
     #[tokio::test]
     async fn test_pipeline_sink_as_broadcast_branch() {
         // Each branch has its own transform chain before the terminal sink —
-        // the multi-format teasr use case.
+        // the multi-format anyshot use case.
         let gif_like = CollectSink::<u32>::new();
         let gif_ref = gif_like.clone();
         let png_like = CollectSink::<u32>::new();
