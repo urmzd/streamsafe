@@ -2,7 +2,7 @@
 
 AI-powered financial document ingestion pipeline built on StreamSafe.
 
-Models the [finfree](https://github.com/urmzd/finfree) architecture as a typed DAG: bank statements flow through text extraction, LLM-based structured extraction, normalization, and deduplicating storage with compile-time type safety.
+Models the finfree architecture as a typed DAG: bank statements flow through text extraction, LLM-based structured extraction, normalization, and deduplicating storage with compile-time type safety.
 
 ## Pipeline
 

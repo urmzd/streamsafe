@@ -2,7 +2,7 @@
 
 AI-powered combat sports video analysis pipeline built on StreamSafe.
 
-Models the [fighter-iq](https://github.com/urmzd/fighter-iq) architecture as a typed DAG: video frames flow through detection, analysis, and narrative stitching stages with compile-time type safety.
+Models the fighter-iq architecture as a typed DAG: video frames flow through detection, analysis, and narrative stitching stages with compile-time type safety.
 
 ## Pipeline
 

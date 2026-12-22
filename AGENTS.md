@@ -61,7 +61,7 @@ just init       # set git hooks path, fetch deps
 
 ## Commit Convention
 
-Angular conventional commits, enforced by the git hook:
+Use Angular conventional commits.
 
 - `feat:` new feature
 - `fix:` bug fix
