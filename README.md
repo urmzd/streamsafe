@@ -43,13 +43,13 @@ Or add to `Cargo.toml`:
 
 ```toml
 [dependencies]
-streamsafe = "0.1"
+streamsafe = "0.4"
 ```
 
 The `media` feature (enabled by default) includes RTSP ingestion, MP4 segment writing, WAV audio output, and a rich media frame model. Disable it for the core framework only:
 
 ```toml
-streamsafe = { version = "0.1", default-features = false }
+streamsafe = { version = "0.4", default-features = false }
 ```
 
 ## Core Concepts
@@ -90,14 +90,14 @@ enum Frame {
 }
 ```
 
-Each variant is self-contained, with no `Option` fields to check at runtime. Pattern matching enforces handling.
+Each variant is self-contained. Pattern matching enforces handling.
 
 ### Nodes
 
 | Node | Type | Description |
 |------|------|-------------|
 | `RtspSource` | Source\<Frame\> | RTSP/RTP demuxing via `retina` |
-| `FileSource` | Source\<Frame\> | Local file reading (stub) |
+| `FileSource` | Source\<Frame\> | Local file reading via FFmpeg (needs the `ffmpeg` feature) |
 | `FrameCountSplitter` | Transform\<Frame, Frame\> | Marks segment boundaries every N video frames |
 | `AudioExtractor` | Transform\<Frame, AudioFrame\> | Narrows Frame stream to audio only |
 | `Mp4SegmentSink` | Sink\<Frame\> | Writes segmented MP4 files via `muxide` |
@@ -182,7 +182,7 @@ PipelineBuilder::from(Counter(0))
 
 ## Development
 
-A `docker-compose.yml` is included for local testing with a mock RTSP server:
+A `docker-compose.yml` is included for local testing with a mock RTSP server. Put a sample `video.mov` in the repository root first. The mock serves `rtsp://localhost:8554/vsa`:
 
 ```sh
 docker-compose up -d video_server video_stream

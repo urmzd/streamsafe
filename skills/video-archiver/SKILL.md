@@ -1,8 +1,8 @@
 ---
 name: video-archiver
-description: "Streaming video analysis with GStreamer and OpenCV in Rust. Use when working on video pipelines, frame processing, or codec integration."
+description: "Video pipelines in Rust with streamsafe's `media` feature: RTSP input, MP4 segments and WAV audio. Use when working on video pipelines, frame processing, or codec integration."
 ---
 
 # Video Archiver
 
-Rust video analysis tool.
+Video pipelines built on streamsafe.
