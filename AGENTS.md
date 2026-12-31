@@ -37,13 +37,13 @@ PipelineBuilder::from(my_source)   // Output = T
     .await?;
 ```
 
-Combinators on `PipelineBuilder`: `pipe`, `filter_pipe`, `try_pipe`, `batch`, `split`/`split3`, `broadcast`/`broadcast3`, `merge`/`merge3`, `on_errors`, then `into` + `run` (or `run_with_token` for external cancellation).
+Combinators on `PipelineBuilder`: `pipe`, `filter_pipe`, `try_pipe`, `batch`, `buffer`, `split`/`split3`, `broadcast`/`broadcast3`, `merge`/`merge3`, `on_errors`, then `into` + `run` (or `run_with_token` for external cancellation).
 
 Runnable examples live in `crates/streamsafe/examples/` (`rtsp_archiver`, `audio_extract`) and `examples/` (`fight-flow`, `finance-flow`):
 
 ```bash
 docker compose up -d video_server video_stream   # mock RTSP for the media examples
-cargo run --example rtsp_archiver -- --uri rtsp://localhost:8554/stream --frames 300
+cargo run --example rtsp_archiver -- --uri rtsp://localhost:8554/vsa --frames 300
 ```
 
 The `media` feature is on by default; disable it (`default-features = false`) for the core framework only.
